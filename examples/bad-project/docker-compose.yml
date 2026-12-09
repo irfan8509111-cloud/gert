@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  web:
+    image: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - /etc/nginx:/etc/nginx
+    privileged: true
+    network_mode: host
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: secret123
+    env_file: .env
